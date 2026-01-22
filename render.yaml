@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: receive-xml-http
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TOKEN_API
+        sync: false
+      - key: N8N_WEBHOOK_URL
+        value: https://automatizaciones-n8n.623qyf.easypanel.host/webhook/crear-contacto
